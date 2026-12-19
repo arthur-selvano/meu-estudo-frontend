@@ -1,12 +1,20 @@
 import { useEffect, useRef, useState } from 'react'
-import { ChevronDown, GraduationCap, LogOut, UserRound } from 'lucide-react'
+import {
+  ChevronDown,
+  GraduationCap,
+  LayoutGrid,
+  LogOut,
+  MailPlus,
+  UserRound,
+  Users,
+} from 'lucide-react'
 import Avatar from './Avatar'
 import BotaoTema from './BotaoTema'
 
 const PAGINAS = [
-  { valor: 'quadro', rotulo: 'Quadro' },
-  { valor: 'comunidade', rotulo: 'Comunidade' },
-  { valor: 'convite', rotulo: 'Convite' },
+  { valor: 'quadro', rotulo: 'Quadro', Icone: LayoutGrid },
+  { valor: 'comunidade', rotulo: 'Comunidade', Icone: Users },
+  { valor: 'convite', rotulo: 'Convite', Icone: MailPlus },
 ]
 
 function Navegacao({ className, paginaAtiva, onNavegar }) {
@@ -24,12 +32,13 @@ function Navegacao({ className, paginaAtiva, onNavegar }) {
             type="button"
             onClick={() => onNavegar(pagina.valor)}
             aria-current={ativo ? 'page' : undefined}
-            className={`inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/25 ${
+            className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-brand/25 ${
               ativo
-                ? 'bg-surface-hover text-ink'
-                : 'text-ink-secondary hover:bg-surface-hover hover:text-ink'
+                ? 'bg-accent-soft font-semibold text-accent-ink ring-1 ring-accent-line'
+                : 'font-medium text-ink-secondary hover:bg-surface-hover hover:text-ink'
             }`}
           >
+            <pagina.Icone aria-hidden="true" size={16} />
             {pagina.rotulo}
           </button>
         )

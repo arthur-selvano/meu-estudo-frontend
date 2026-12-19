@@ -29,34 +29,34 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 :root {
   color-scheme: light;
 
-  --page: #fafafa;
+  --page: #faf7f2;
   --surface: #ffffff;
-  --surface-muted: #fafafa;
-  --surface-hover: #f4f4f5;
-  --surface-soft: #f4f4f5;
-  --surface-disabled: #f4f4f5;
+  --surface-muted: #fbf9f6;
+  --surface-hover: #f3efe9;
+  --surface-soft: #f5f1eb;
+  --surface-disabled: #f1ede6;
 
-  --ink: #18181b;
-  --ink-soft: #3f3f46;
-  --ink-secondary: #52525b;
-  --ink-muted: #71717a;
-  --ink-faint: #a1a1aa;
-  --ink-placeholder: #a1a1aa;
+  --ink: #1c1917;
+  --ink-soft: #44403c;
+  --ink-secondary: #57534e;
+  --ink-muted: #78716c;
+  --ink-faint: #a8a29e;
+  --ink-placeholder: #a8a29e;
 
-  --line: #e4e4e7;
-  --line-soft: #e4e4e7;
-  --line-faint: #f4f4f5;
-  --field-line: #d4d4d8;
+  --line: #e7e1d8;
+  --line-soft: #efeae3;
+  --line-faint: #f5f1eb;
+  --field-line: #d6cfc4;
 
-  --primary: #2563eb;
-  --primary-hover: #1d4ed8;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
   --on-primary: #ffffff;
-  --brand: #2563eb;
-  --link: #2563eb;
+  --brand: #4f46e5;
+  --link: #4338ca;
 
-  --accent-soft: #eff6ff;
-  --accent-line: #bfdbfe;
-  --accent-ink: #1d4ed8;
+  --accent-soft: #eef2ff;
+  --accent-line: #c7d2fe;
+  --accent-ink: #3730a3;
 
   --success-bg: #ecfdf5;
   --success-line: #a7f3d0;
@@ -72,12 +72,25 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   --danger-ink: #b91c1c;
   --danger-hover: #fee2e2;
 
-  --neutral-bg: #f4f4f5;
-  --neutral-line: #e4e4e7;
-  --neutral-ink: #71717a;
+  --neutral-bg: #f5f1eb;
+  --neutral-line: #e7e1d8;
+  --neutral-ink: #78716c;
 
-  --info: #2563eb;
+  --info: #0284c7;
   --amber: #d97706;
+
+  --stage-1: #0ea5e9;
+  --stage-1-soft: #e0f2fe;
+  --stage-1-ink: #0369a1;
+  --stage-2: #f59e0b;
+  --stage-2-soft: #fef3c7;
+  --stage-2-ink: #b45309;
+  --stage-3: #8b5cf6;
+  --stage-3-soft: #ede9fe;
+  --stage-3-ink: #6d28d9;
+  --stage-4: #10b981;
+  --stage-4-soft: #d1fae5;
+  --stage-4-ink: #047857;
 
   --inverse: #18181b;
   --inverse-ink: #fafafa;
@@ -89,34 +102,34 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 .dark {
   color-scheme: dark;
 
-  --page: #09090b;
-  --surface: #18181b;
-  --surface-muted: #131316;
-  --surface-hover: #27272a;
-  --surface-soft: #27272a;
-  --surface-disabled: #1f1f23;
+  --page: #14131a;
+  --surface: #1e1c26;
+  --surface-muted: #191821;
+  --surface-hover: #2a2835;
+  --surface-soft: #26242f;
+  --surface-disabled: #211f2a;
 
-  --ink: #fafafa;
-  --ink-soft: #d4d4d8;
-  --ink-secondary: #a1a1aa;
-  --ink-muted: #a1a1aa;
-  --ink-faint: #71717a;
-  --ink-placeholder: #71717a;
+  --ink: #f5f3fa;
+  --ink-soft: #d6d3e0;
+  --ink-secondary: #b0adbb;
+  --ink-muted: #918e9e;
+  --ink-faint: #6f6c7a;
+  --ink-placeholder: #6f6c7a;
 
-  --line: #27272a;
-  --line-soft: #27272a;
-  --line-faint: #1f1f23;
-  --field-line: #3f3f46;
+  --line: #34313f;
+  --line-soft: #2b2936;
+  --line-faint: #23212c;
+  --field-line: #474454;
 
-  --primary: #3b82f6;
-  --primary-hover: #60a5fa;
+  --primary: #4f46e5;
+  --primary-hover: #5b54e8;
   --on-primary: #ffffff;
-  --brand: #60a5fa;
-  --link: #93c5fd;
+  --brand: #a5b4fc;
+  --link: #a5b4fc;
 
-  --accent-soft: #172554;
-  --accent-line: #1e40af;
-  --accent-ink: #93c5fd;
+  --accent-soft: #1f1e3d;
+  --accent-line: #3730a3;
+  --accent-ink: #c7d2fe;
 
   --success-bg: #052e16;
   --success-line: #166534;
@@ -132,12 +145,25 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   --danger-ink: #fca5a5;
   --danger-hover: #3f1a1d;
 
-  --neutral-bg: #27272a;
-  --neutral-line: #3f3f46;
-  --neutral-ink: #a1a1aa;
+  --neutral-bg: #26242f;
+  --neutral-line: #3a3745;
+  --neutral-ink: #a8a5b4;
 
-  --info: #93c5fd;
+  --info: #38bdf8;
   --amber: #fbbf24;
+
+  --stage-1: #38bdf8;
+  --stage-1-soft: #0c2a3a;
+  --stage-1-ink: #7dd3fc;
+  --stage-2: #fbbf24;
+  --stage-2-soft: #322713;
+  --stage-2-ink: #fcd34d;
+  --stage-3: #a78bfa;
+  --stage-3-soft: #241b3d;
+  --stage-3-ink: #c4b5fd;
+  --stage-4: #34d399;
+  --stage-4-soft: #10301f;
+  --stage-4-ink: #6ee7b7;
 }
 
 @theme inline {
@@ -181,6 +207,18 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   --color-neutral-ink: var(--neutral-ink);
   --color-info: var(--info);
   --color-amber: var(--amber);
+  --color-stage-1: var(--stage-1);
+  --color-stage-1-soft: var(--stage-1-soft);
+  --color-stage-1-ink: var(--stage-1-ink);
+  --color-stage-2: var(--stage-2);
+  --color-stage-2-soft: var(--stage-2-soft);
+  --color-stage-2-ink: var(--stage-2-ink);
+  --color-stage-3: var(--stage-3);
+  --color-stage-3-soft: var(--stage-3-soft);
+  --color-stage-3-ink: var(--stage-3-ink);
+  --color-stage-4: var(--stage-4);
+  --color-stage-4-soft: var(--stage-4-soft);
+  --color-stage-4-ink: var(--stage-4-ink);
   --color-inverse: var(--inverse);
   --color-inverse-ink: var(--inverse-ink);
   --color-inverse-soft: var(--inverse-soft);

@@ -3,6 +3,7 @@ import { CalendarDays, ListChecks, MoreVertical, UserRound } from 'lucide-react'
 import Avatar from './Avatar'
 import PrioridadeBadge from './PrioridadeBadge'
 import { dataEstaVencida, formatarDataSimples } from '../utils/datas'
+import { prioridadeInfo } from '../utils/prioridades'
 import {
   TIPO_TRABALHO_ACADEMICO,
   calcularOrdemMover,
@@ -11,7 +12,35 @@ import {
   topicosDaColuna,
 } from '../utils/quadro'
 
-const CORES_COLUNA = ['bg-ink-faint']
+const CORES_COLUNA = [
+  {
+    ponto: 'bg-sky-500',
+    cabecalho: 'bg-sky-50/70 dark:bg-sky-500/10',
+    contador: 'bg-sky-100 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300',
+  },
+  {
+    ponto: 'bg-amber-500',
+    cabecalho: 'bg-amber-50/70 dark:bg-amber-500/10',
+    contador:
+      'bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300',
+  },
+  {
+    ponto: 'bg-violet-500',
+    cabecalho: 'bg-violet-50/70 dark:bg-violet-500/10',
+    contador:
+      'bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300',
+  },
+  {
+    ponto: 'bg-emerald-500',
+    cabecalho: 'bg-emerald-50/70 dark:bg-emerald-500/10',
+    contador:
+      'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300',
+  },
+]
+
+function corDaColuna(indice) {
+  return CORES_COLUNA[indice % CORES_COLUNA.length]
+}
 
 function ResponsavelCartao({ topico, participantes }) {
   const responsavel = participantes.find(
@@ -71,6 +100,7 @@ function CartaoTopico({
   onMover,
 }) {
   const [menuAberto, setMenuAberto] = useState(false)
+  const prioridade = prioridadeInfo(topico.prioridade)
 
   const vencido =
     !colunaConcluida && dataEstaVencida(topico.dataPrevista)
@@ -92,7 +122,7 @@ function CartaoTopico({
         if (event.target.closest('select, button, a, input, label')) return
         onAbrir?.(topico)
       }}
-      className={`min-w-0 rounded-md border border-line bg-surface p-4 focus:outline-none focus:ring-2 focus:ring-brand/25 ${
+      className={`min-w-0 rounded-md border border-l-4 border-line bg-surface p-4 transition-shadow hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-brand/25 ${prioridade.borda} ${
         arrastando ? 'opacity-50' : ''
       } ${movendo ? 'cursor-wait' : 'cursor-grab active:cursor-grabbing'}`}
     >
@@ -193,17 +223,26 @@ function ListaTopicos({ topicos, colunas, detalhes, onAbrirDetalhe }) {
 
   return (
     <div className="space-y-5">
-      {colunas.map((coluna) => {
+      {colunas.map((coluna, indice) => {
         const cards = topicosDaColuna(topicos, coluna.id, colunas)
         const concluida = ehColunaConcluida(coluna, colunas)
+        const cores = corDaColuna(indice)
 
         return (
           <section key={coluna.id}>
             <div className="flex items-center justify-between border-b border-line pb-1.5">
-              <h3 className="text-xs font-semibold tracking-wide text-ink-muted uppercase">
+              <h3 className="flex items-center gap-2 text-xs font-semibold tracking-wide text-ink-muted uppercase">
+                <span
+                  aria-hidden="true"
+                  className={`h-2 w-2 shrink-0 rounded-full ${cores.ponto}`}
+                />
                 {coluna.titulo}
               </h3>
-              <span className="text-xs text-ink-faint">{cards.length}</span>
+              <span
+                className={`rounded-full px-2 py-0.5 text-xs font-medium ${cores.contador}`}
+              >
+                {cards.length}
+              </span>
             </div>
 
             {cards.length === 0 ? (
@@ -458,6 +497,7 @@ export default function QuadroKanban({
         const sobre = colunaSobre === coluna.id
         const concluida = ehColunaConcluida(coluna, colunas)
         const tituloId = `coluna-${coluna.id}`
+        const cores = corDaColuna(indice)
 
         return (
           <section
@@ -470,32 +510,42 @@ export default function QuadroKanban({
             onDragLeave={(event) => handleDragLeave(event, coluna.id)}
             onDrop={(event) => handleDrop(event, coluna)}
             className={`flex min-h-64 w-80 min-w-[280px] shrink-0 snap-start flex-col rounded-md border transition-colors ${
-              sobre
-                ? 'border-ink/30 bg-surface-hover'
-                : 'border-line bg-surface-muted'
-            }`}
+              sobre ? 'border-brand' : 'border-line'
+            } ${sobre ? 'bg-accent-soft' : 'bg-surface-muted'}`}
           >
-            <header className="flex items-center justify-between gap-2 border-b border-line-soft px-3 py-2.5">
+            <header
+              className={`flex items-center justify-between gap-2 rounded-t-md border-b border-line-soft px-3 py-2.5 ${
+                sobre ? 'bg-accent-soft' : cores.cabecalho
+              }`}
+            >
               <h3
                 id={tituloId}
                 className="flex min-w-0 items-center gap-2 text-sm font-semibold text-ink-soft"
               >
                 <span
                   aria-hidden="true"
-                  className={`h-2 w-2 shrink-0 rounded-full ${
-                    CORES_COLUNA[indice % CORES_COLUNA.length]
-                  }`}
+                  className={`h-2 w-2 shrink-0 rounded-full ${cores.ponto}`}
                 />
                 <span className="truncate">{coluna.titulo}</span>
               </h3>
-              <span className="rounded-full bg-surface px-2 py-0.5 text-xs font-medium text-ink-muted">
+              <span
+                className={`rounded-full px-2 py-0.5 text-xs font-medium ${
+                  sobre ? 'bg-surface text-accent-ink' : cores.contador
+                }`}
+              >
                 {cards.length}
               </span>
             </header>
 
             <ul className="flex flex-1 flex-col gap-2.5 p-2.5">
               {cards.length === 0 ? (
-                <li className="flex flex-1 items-center justify-center rounded-md border border-dashed border-line-faint px-3 py-8 text-center text-xs text-ink-faint">
+                <li
+                  className={`flex flex-1 items-center justify-center rounded-md border border-dashed px-3 py-8 text-center text-xs ${
+                    sobre
+                      ? 'border-brand bg-accent-soft font-medium text-accent-ink'
+                      : 'border-line-faint text-ink-faint'
+                  }`}
+                >
                   {sobre ? 'Solte o card aqui' : 'Nenhum card'}
                 </li>
               ) : (
